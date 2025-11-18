@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATHARV VEG NON VEG - Interactive Site</title>
+    <style>
+        /* --- General Reset & Fonts --- */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* --- Global Container & Layout --- */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        /* --- Header & Navigation (Fixed) --- */
+        header {
+            background-color: #a00; /* Deep Red */
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            position: sticky; /* Sticky header */
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: 900;
+            color: #ffc107;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 10px;
+        }
+
+        nav a, button.nav-button {
+            color: white;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 25px;
+            transition: background-color 0.3s ease, transform 0.2s;
+            cursor: pointer;
+            border: none;
+            font-weight: bold;
+            background: none;
+            font-family: inherit;
+            font-size: 1em;
+        }
+
+        nav a:hover, button.nav-button:hover {
+            background-color: #c44;
+            transform: translateY(-2px);
+        }
+
+        .cta-button {
+            background-color: #ffc107 !important; /* Yellow/Gold Accent */
+            color: #333 !important;
+        }
+
+        .cta-button:hover {
+            background-color: #f0b800 !important;
+        }
+
+        /* --- Section Styling --- */
+        section {
+            display: none; /* Hide all sections by default */
+            padding: 40px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        section.active {
+            display: block; /* Only show active section */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- NEW HOTEL TITLE ANIMATION STYLES --- */
+        .hotel-title {
+            font-size: 3.5em; /* Large size */
+            font-weight: 900;
+            color: #a00; /* Deep Red */
+            text-align: center;
+            margin-bottom: 20px;
+            margin-top: 10px;
+            letter-spacing: 5px;
+        }
+
+        .animated-text {
+            display: inline-block; /* Essential for making the span work with the animation */
+            opacity: 0;
+            animation: waveFadeIn 1s forwards; /* 1s duration, stays at the end state */
+            animation-delay: 0.2s; /* Start delay */
+        }
+
+        @keyframes waveFadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+
+        /* --- Home & Login Layout --- */
+        .home-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .card {
+            padding: 25px;
+            border-radius: 8px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* --- Forms & Inputs --- */
+        form input, form textarea, form button {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        form button {
+            background-color: #a00;
+            color: white;
+            font-size: 1.1em;
+            cursor: pointer;
+            border: none;
+            transition: background-color 0.3s ease;
+        }
+
+        form button:hover {
+            background-color: #c44;
+        }
+
+        /* --- Menu Page Styling --- */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .menu-item-card {
+            background-color: #fff;
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .menu-item-card:hover {
+            background-color: #fcebeb;
+            border-color: #a00;
+            transform: scale(1.03);
+        }
+
+        .item-price {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #a00;
+            margin-top: 5px;
+        }
+        .add-to-cart-btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            margin-top: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .add-to-cart-btn:hover {
+             background-color: #45a049;
+        }
+
+
+        /* --- Order/Bill Page Styling --- */
+        #order table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        #order th, #order td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        #order th {
+            background-color: #ffc107;
+            color: #333;
+        }
+
+        .total-row td {
+            font-weight: bold;
+            font-size: 1.2em;
+            background-color: #f9f9f9;
+        }
+
+        .total-row .total-amount {
+            color: #a00;
+        }
+
+        /* --- Payment Page Styling --- */
+        .payment-box {
+            text-align: center;
+            padding: 30px;
+            border: 2px dashed #a00;
+            border-radius: 10px;
+        }
+
+        .qr-placeholder {
+            width: 150px;
+            height: 150px;
+            background-color: #eee;
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            border: 1px solid #ccc;
+        }
+
+        /* --- Utility Classes --- */
+        .text-center { text-align: center; }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">ATHARV VEG NON VEG</div>
+        <nav>
+            <ul>
+                <li><button class="nav-button" onclick="showSection('home')">🏠 Home</button></li>
+                <li><button class="nav-button" onclick="showSection('menu')">🍽️ Menu</button></li>
+                <li><button class="nav-button" onclick="showSection('order')">🛒 Order</button></li>
+                <li><button class="nav-button" onclick="showSection('login')" id="login-nav" class="cta-button">🔑 Login</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <section id="home" class="active">
+            <h1 class="hotel-title">
+                <span class="animated-text">ATHARV VEG NON VEG</span>
+            </h1>
+            <h3 style="text-align: center; color: #555; margin-top: -20px;">Welcome to our Hotel</h3>
+            
+            <div class="home-grid">
+                
+                <div class="card popular-dishes">
+                    <h3>🔥 Our Popular Dishes</h3>
+                    <ul style="list-style: disc; padding-left: 20px;">
+                        <li>Paneer Masala (Chef's Special)</li>
+                        <li>Tandoori Chicken</li>
+                        <li>Veg Biryani</li>
+                    </ul>
+                    <p class="text-center" style="margin-top: 20px;">Owner: H. Atharv | Contact: XXXXX-XXXXX</p>
+                </div>
+
+                <div class="card online-order">
+                    <h3>📝 Quick Order</h3>
+                    <form id="delivery-form">
+                        <input type="text" id="delivery-name" placeholder="Your Name" required>
+                        <input type="tel" id="delivery-contact" placeholder="Contact No." required>
+                        <textarea id="delivery-address" placeholder="Delivery Address" required></textarea>
+                        <button type="submit">Proceed to Order/Bill</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="menu">
+            <h2>Our Full Menu</h2>
+            <p class="text-center">Click on any item to add it to your order.</p>
+            <div class="menu-grid" id="menu-items-container">
+                </div>
+            <div class="text-center" style="margin-top: 30px;">
+                <button class="nav-button cta-button" onclick="showSection('order')">View Order & Checkout</button>
+            </div>
+        </section>
+
+        <section id="login">
+            <h2>Customer Login / Signup</h2>
+            <form id="login-form" style="max-width: 400px; margin: 0 auto;">
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit">Log In</button>
+                <button type="button" style="background-color: #6c757d;" onclick="alert('Signup logic would go here!')">Sign Up</button>
+            </form>
+        </section>
+
+        <section id="order">
+            <h2>Your Bill Summary</h2>
+            <div id="delivery-details" style="background-color: #f7f7f7; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                </div>
+            <table>
+                <thead>
+                    <tr><th>Item</th><th>Qty</th><th>Price</th><th>Action</th></tr>
+                </thead>
+                <tbody id="cart-items-table">
+                    <tr><td colspan="4" class="text-center">Your cart is empty. Go to Menu!</td></tr>
+                </tbody>
+                <tfoot>
+                    <tr class="total-row"><td colspan="3">Subtotal</td><td id="subtotal">₹ 0</td></tr>
+                    <tr class="total-row"><td colspan="3">Delivery Fee</td><td id="delivery-fee">₹ 40</td></tr>
+                    <tr class="total-row"><td colspan="3">**Grand Total**</td><td id="grand-total" class="total-amount">**₹ 40**</td></tr>
+                </tfoot>
+            </table>
+            <div class="text-center" style="margin-top: 30px;">
+                <button class="nav-button" onclick="showSection('menu')">← Add More Items</button>
+                <button class="nav-button cta-button" id="proceed-to-payment-btn" onclick="showSection('payment')" disabled>Proceed to Payment</button>
+            </div>
+        </section>
+
+        <section id="payment">
+            <h2>Final Payment</h2>
+            <div class="payment-box">
+                <h3>Total Amount Payable: <span id="final-amount-display" class="total-amount">₹ 0</span></h3>
+                <p>Scan to Pay via UPI</p>
+                <div class="qr-placeholder">
+                    [Image of a QR Code]
+                </div>
+                <p>OR</p>
+                <input type="text" placeholder="Enter UPI ID (e.g., atharv@upi)" required style="max-width: 400px; margin: 10px auto;">
+                <button onclick="alert('Payment initiated for ₹' + document.getElementById('final-amount-display').innerText.replace('₹ ', ''))">Pay Now</button>
+            </div>
+        </section>
+
+    </main>
+
+<script>
+    // --- Data Store ---
+    const menuData = [
+        { id: 1, name: "Paneer Masala", price: 220, type: 'veg' },
+        { id: 2, name: "3 Tandoori Roti", price: 36, type: 'veg' },
+        { id: 3, name: "Veg Biryani", price: 210, type: 'veg' },
+        { id: 4, name: "Butter Chicken", price: 350, type: 'nonveg' },
+        { id: 5, name: "Mutton Rogan Josh", price: 420, type: 'nonveg' },
+        { id: 6, name: "Plain Rice", price: 110, type: 'veg' },
+    ];
+
+    let cart = [];
+    let deliveryInfo = {};
+    const DELIVERY_FEE = 40;
+
+    // --- View Switching Logic ---
+    function showSection(sectionId) {
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.remove('active');
+        });
+        document.getElementById(sectionId).classList.add('active');
+
+        // Update content if navigating to Order or Payment
+        if (sectionId === 'order') {
+            renderCart();
+        } else if (sectionId === 'payment') {
+            const grandTotal = calculateTotal();
+            document.getElementById('final-amount-display').innerText = `₹ ${grandTotal}`;
+        }
+    }
+
+    // --- Menu Rendering ---
+    function renderMenu() {
+        const container = document.getElementById('menu-items-container');
+        container.innerHTML = '';
+        menuData.forEach(item => {
+            const card = document.createElement('div');
+            card.classList.add('menu-item-card');
+            card.innerHTML = `
+                <div style="font-size: 1.5em;">${item.type === 'veg' ? '🌱' : '🍗'}</div>
+                <h4>${item.name}</h4>
+                <div class="item-price">₹ ${item.price}</div>
+                <button class="add-to-cart-btn" onclick="addToCart(${item.id})">Add to Cart</button>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    // --- Cart Management ---
+    function addToCart(itemId) {
+        const item = menuData.find(i => i.id === itemId);
+        const existingItem = cart.find(i => i.id === itemId);
+
+        if (existingItem) {
+            existingItem.quantity += 1;
+        } else {
+            cart.push({ ...item, quantity: 1 });
+        }
+        alert(`${item.name} added to cart!`);
+        // No need to renderCart here, it will be done when user navigates to the 'order' page.
+    }
+
+    function updateQuantity(itemId, delta) {
+        const itemIndex = cart.findIndex(i => i.id === itemId);
+        if (itemIndex > -1) {
+            cart[itemIndex].quantity += delta;
+            if (cart[itemIndex].quantity <= 0) {
+                cart.splice(itemIndex, 1); // Remove if quantity is 0 or less
+            }
+            renderCart();
+        }
+    }
+
+    function calculateTotal() {
+        let subtotal = 0;
+        cart.forEach(item => {
+            subtotal += item.price * item.quantity;
+        });
+        return subtotal + DELIVERY_FEE;
+    }
+
+    // --- Cart Rendering ---
+    function renderCart() {
+        const tableBody = document.getElementById('cart-items-table');
+        const subtotalEl = document.getElementById('subtotal');
+        const grandTotalEl = document.getElementById('grand-total');
+        const proceedBtn = document.getElementById('proceed-to-payment-btn');
+        let subtotal = 0;
+
+        tableBody.innerHTML = ''; // Clear previous items
+
+        if (cart.length === 0) {
+            tableBody.innerHTML = '<tr><td colspan="4" class="text-center">Your cart is empty. Go to Menu!</td></tr>';
+            subtotalEl.innerText = '₹ 0';
+            grandTotalEl.innerText = `₹ ${DELIVERY_FEE}`;
+            proceedBtn.disabled = true;
+            return;
+        }
+
+        cart.forEach(item => {
+            const row = tableBody.insertRow();
+            const totalItemPrice = item.price * item.quantity;
+            subtotal += totalItemPrice;
+            
+            row.innerHTML = `
+                <td>${item.name}</td>
+                <td>
+                    <button onclick="updateQuantity(${item.id}, -1)" style="padding: 5px; margin-right: 5px;">-</button>
+                    ${item.quantity}
+                    <button onclick="updateQuantity(${item.id}, 1)" style="padding: 5px; margin-left: 5px;">+</button>
+                </td>
+                <td>₹ ${totalItemPrice}</td>
+                <td><button onclick="updateQuantity(${item.id}, -${item.quantity})" style="background-color: #dc3545; color: white; border: none; padding: 5px 10px; border-radius: 4px;">Remove</button></td>
+            `;
+        });
+
+        const grandTotal = subtotal + DELIVERY_FEE;
+        subtotalEl.innerText = `₹ ${subtotal}`;
+        grandTotalEl.innerText = `₹ ${grandTotal}`;
+        proceedBtn.disabled = false;
+    }
+
+    // --- Event Listeners ---
+    document.getElementById('delivery-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        deliveryInfo.name = document.getElementById('delivery-name').value;
+        deliveryInfo.contact = document.getElementById('delivery-contact').value;
+        deliveryInfo.address = document.getElementById('delivery-address').value;
+
+        // Update delivery display on the order page
+        document.getElementById('delivery-details').innerHTML = `
+            <p><strong>Name:</strong> ${deliveryInfo.name}</p>
+            <p><strong>Contact:</strong> ${deliveryInfo.contact}</p>
+            <p><strong>Delivery Address:</strong> ${deliveryInfo.address}</p>
+        `;
+
+        showSection('order');
+    });
+
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        // Mock Login success
+        alert('Login Successful! Welcome back.');
+        document.getElementById('login-nav').innerText = '👤 Profile';
+        showSection('home');
+    });
+
+    // --- Initial Setup ---
+    document.addEventListener('DOMContentLoaded', () => {
+        renderMenu();
+        showSection('home');
+    });
+
+</script>
+</body>
+</html>
